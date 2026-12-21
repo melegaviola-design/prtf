@@ -16,9 +16,13 @@ nav a{display:block;font-size:1rem;line-height:1.3;padding:3px 8px 5px;border:1p
 nav a+a{border-left:0}
 nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 main.home{padding:0 20px 16px}
-main{padding:24px 20px 60px}
+main{padding:24px 20px 60px;flex:1}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+main.progetto{display:flex;flex-direction:column;padding-bottom:16px}
+main.progetto .strip{margin-top:auto;flex:none}
+footer{margin:0 20px 12px;font-size:1rem;line-height:1.3;padding:3px 8px 5px;border:1px solid var(--ink)}
 
-#stage{position:relative;height:calc(100vh - 60px);height:calc(100svh - 60px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#stage{position:relative;height:calc(100vh - 102px);height:calc(100svh - 102px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 #testo{line-height:1.05;user-select:none}
 .w{display:inline-block;white-space:nowrap}
 .l{display:inline-block;transition:transform .25s ease-out}
@@ -32,46 +36,62 @@ main{padding:24px 20px 60px}
 .num{display:block;margin-bottom:6px}
 h1,h2{font-size:1rem;font-weight:400;text-transform:uppercase;margin-top:8px}
 
+.com{font-size:.82rem}
+.video{display:inline-block;background:var(--ink);color:#fff;font-size:.76rem;padding:3px 10px 4px;margin-top:40px}
+.strip .ph:has(img){aspect-ratio:auto}
+.strip .ph img{width:auto;max-width:88vw}
+.info .num,.info h1{font-size:calc(1rem + 8pt);line-height:1.2}
+.info .com{font-size:calc(.82rem + 8pt);line-height:1.3}
 .info{max-width:34rem;margin-bottom:24px}
 .strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scrollbar-color:var(--ink) transparent}
 .strip .ph{flex:none;height:65vh;max-width:88vw}
-table{width:100%;border-collapse:collapse;margin-top:80px}
-th,td{text-align:left;font-weight:400;padding:10px 0;border-bottom:1px solid;vertical-align:top}
-th:first-child,td:first-child{width:35%}
+@media(min-width:701px){.strip .ph{height:50vh}}
+table{width:100%;border-collapse:collapse;margin-top:80px;table-layout:fixed;font-size:.82rem;overflow-wrap:anywhere}
+th,td{text-align:left;font-weight:400;padding:8px 8px;border-bottom:1px solid var(--ink);vertical-align:top}
+th span{display:inline-block;background:var(--ink);color:#fff;padding:2px 8px 4px}
+th:first-child,td:first-child{width:22%}
+th:nth-child(2),td:nth-child(2){width:32%}
 </style>
 </head>
 <body>
 <nav><a href="#home">home</a><a href="#progetti">progetti</a><a href="#about">about</a></nav>
 <main id="app"></main>
+<footer><a href="mailto:melegaviola@gmail.com">melegaviola@gmail.com</a></footer>
 
 <script>
 // ===== MODIFICA QUI =====
 const presentazione = "Ciao, sono Viola Melega, graphic designer a Firenze. Lavoro tra editoria, motion e branding.";
 const faccia = "img/faccia.jpg";          // immagine rettangolare 3:4
+// cartella in img/, titolo, committente ("" se personale), numero di foto, descrizione, link al video
 const schede = [
-  ["Palazzo Strozzi", "Animazioni per la nuova identità visiva, icone e wayfinding del museo.<br><br>Studio: RovaiWeber Design<br>Cliente: Palazzo Strozzi<br>Anno: 2025"],
-  ["Codex", "Proposte di copertina per una collana di saggistica, con un linguaggio visivo comune.<br><br>Studio: RovaiWeber Design<br>Cliente: Giunti Editore<br>Anno: 2026"],
-  ["In corpo presente", "Identità visiva e motion basati su animazioni tipografiche generate con codice.<br><br>Studio: RovaiWeber Design<br>Supervisione: Niccolò Mazzoni<br>Cliente: IED Firenze<br>Anno: 2025–2026"],
-  ["La non ragione", "Sistema visivo, narrativo ed espositivo per una religione immaginaria nata nei manicomi.<br><br>Design: Giulia Gatta, Viola Melega, Kangwen Zou<br>Supervisione: Stefano Rovai<br>Anno: 2025"],
-  ["Quello che ero una volta", "Interpretazione visiva di un brano di Andrea Laszlo De Simone, illustrata con la plastilina.<br><br>Anno: 2026"]
+  ["01-pathos-formulas","Pathos formulas","Pitti Uomo x IED Firenze",6,"","https://www.instagram.com/reel/DZXrBvGoDzL/"],
+  ["02-in-corpo-presente","In corpo presente","IED Firenze",6,"Identità visiva e motion basati su animazioni tipografiche generate con codice.<br><br>Studio: RovaiWeber Design<br>Supervisione: Niccolò Mazzoni<br>Anno: 2025–2026","https://www.instagram.com/reel/DSCRZoWDLO8/"],
+  ["03-accademia-della-crusca","Identità Accademia della Crusca","Accademia della Crusca",6],
+  ["04-codex","Codex","Giunti",3,"Proposte di copertina per una collana di saggistica, con un linguaggio visivo comune.<br><br>Studio: RovaiWeber Design<br>Anno: 2026"],
+  ["05-oziljak","Ožiljak","",7],
+  ["06-la-non-ragione","La non ragione","",10,"Sistema visivo, narrativo ed espositivo per una religione immaginaria nata nei manicomi.<br><br>Design: Giulia Gatta, Viola Melega, Kangwen Zou<br>Supervisione: Stefano Rovai<br>Anno: 2025"],
+  ["07-quello-che-ero","Quello che ero una volta","",3,"Interpretazione visiva di un brano di Andrea Laszlo De Simone, illustrata con la plastilina.<br><br>Anno: 2026"],
+  ["08-identita-migrante","Identità migrante","",8],
+  ["09-italia-si-fa-strada","L’Italia si fa strada","Electa",5]
 ];
-const progetti = Array.from({length:9}, (_, i) => ({
-  titolo: schede[i]?.[0] ?? "Titolo progetto " + (i+1),
-  testo: schede[i]?.[1] ?? "Testo segnaposto: descrivi qui il progetto.",
-  copertina: `img/p${i+1}-cover.jpg`,
-  immagini: [1,2,3,4].map(n => `img/p${i+1}-${n}.jpg`)
+const progetti = schede.map(([cartella, titolo, committente, foto, testo, video]) => ({
+  titolo, committente, video,
+  testo: testo || "Testo segnaposto: descrivi qui il progetto.",
+  copertina: `img/${cartella}/cover.jpg`,
+  immagini: Array.from({length: foto}, (_, i) => `img/${cartella}/${i+1}.jpg`)
 }));
 const about = `Graphic designer a Firenze, tra editoria, motion e branding.<br><br>Software: Illustrator, Photoshop, InDesign, After Effects, Premiere, Figma, Nano Banana Pro.<br>Lingue: italiano C2, inglese C1, spagnolo B1, francese B1.<br><br><a href="mailto:melegaviola@gmail.com">melegaviola@gmail.com</a>`;
 const percorso = [
-  ["2025 / on-going", "Lavoro: Studio Rovai Weber, Firenze"],
-  ["2026", "Workshop AI, Giga Studio, Milano"],
-  ["2025", "Workshop di serigrafia (Orsetta Rocchetto) e Figma (Giuseppe Romagno), Venezia"],
-  ["2024", "Workshop di tipografia, Collletttivo, Palazzo Grassi, Venezia"],
-  ["2023 / 2026", "Formazione: laurea magistrale in Design della comunicazione, Iuav, Venezia"],
-  ["2023", "Formazione: corso breve di editorial design, Elisava, Barcellona"],
-  ["2022", "Lavoro: Bowlpros S.r.l., Milano"],
-  ["2019 / 2022", "Formazione: laurea triennale in Design del prodotto, Università di Bologna"],
-  ["2014 / 2019", "Formazione: diploma scientifico internazionale, Liceo Galvani, Bologna"]
+  ["2026 / on-going", "festival di fotografia", "Zero negativo"],
+  ["2025 / on-going", "lavoro", "Studio Rovai Weber, Firenze"],
+  ["2026", "workshop AI", "Giga Studio, Milano"],
+  ["2025", "workshop di serigrafia e Figma", "Orsetta Rocchetto e Giuseppe Romagno, Venezia"],
+  ["2024", "workshop di tipografia", "Collletttivo, Palazzo Grassi, Venezia"],
+  ["2023 / 2026", "università, laurea magistrale", "Università Iuav di Venezia"],
+  ["2023", "corso breve di editorial design", "Elisava, Barcellona"],
+  ["2022", "lavoro", "Bowlpros S.r.l., Milano"],
+  ["2019 / 2022", "università, laurea triennale", "Università di Bologna"],
+  ["2014 / 2019", "liceo", "Liceo Galvani, Bologna"]
 ];
 // ========================
 
@@ -132,10 +152,11 @@ function mostra(){
   const h = location.hash.slice(1) || "home";
   app.className = h === "home" ? "home" : "";
   const n = h.startsWith("p") ? Number(h.slice(1)) : 0, p = progetti[n-1];
+  app.className = p ? "progetto" : h === "home" ? "home" : "";
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + (p ? "progetti" : h)));
   scrollTo(0,0);
   if (p){
-    app.innerHTML = `<div class="info"><span class="num">(${n})</span><h1>${p.titolo}</h1><p>${p.testo}</p></div>
+    app.innerHTML = `<div class="info"><span class="num">(${n})</span><h1>${p.titolo}</h1>${p.committente ? `<p class="com">${p.committente}</p><br>` : ""}<p>${p.testo}</p>${p.video ? `<br><a class="video" href="${p.video}" target="_blank" rel="noopener">guarda il video ↗</a>` : ""}</div>
       <div class="strip" tabindex="0">${p.immagini.map(s => box(s, p.titolo)).join("")}</div>`;
     const st = app.querySelector(".strip");
     st.addEventListener("wheel", e => {
@@ -145,10 +166,10 @@ function mostra(){
     }, {passive:false});
   } else if (h === "progetti"){
     app.innerHTML = `<div class="grid">${progetti.map((x, i) =>
-      `<a href="#p${i+1}"><span class="num">(${i+1})</span>${box(x.copertina, x.titolo)}<h2>${x.titolo}</h2></a>`).join("")}</div>`;
+      `<a href="#p${i+1}"><span class="num">(${i+1})</span>${box(x.copertina, x.titolo)}<h2>${x.titolo}</h2>${x.committente ? `<p class="com">${x.committente}</p>` : ""}</a>`).join("")}</div>`;
   } else if (h === "about"){
-    app.innerHTML = `<p class="info">${about}</p><table><tr><th>anno</th><th>attività svolta</th></tr>
-      ${percorso.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
+    app.innerHTML = `<p class="info">${about}</p><table><tr><th><span>anno</span></th><th><span>attività</span></th><th><span>sede</span></th></tr>
+      ${percorso.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
   } else home();
 }
 addEventListener("hashchange", mostra);
