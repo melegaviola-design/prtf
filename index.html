@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viola Melega</title>
-<meta name="claude:search" content="Portfolio di grafica in bordeaux su bianco: home con ritratto trascinabile che sposta le lettere, progetti a scorrimento orizzontale e about.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400&display=swap">
+<meta name="claude:search" content="Portfolio di grafica in grigio-malva su bianco: home con coriandoli trascinabili che spostano le lettere, progetti a scorrimento orizzontale e about.">
+<link rel="stylesheet" href="https://use.typekit.net/tab6fom.css">
 <style>
-:root{--ink:#6A0F49;--ph:#f1e7ed}
+:root{--ink:#74585B;--ph:#ece7e8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:var(--ink);font:17px/1.45 "Besley",Georgia,serif}
+body{background:#fff;color:var(--ink);font:17px/1.45 "calvino",Georgia,serif}
 a{color:inherit;text-decoration:none}
 nav{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 20px 0;position:relative;z-index:3}
 nav a{display:block;font-size:1rem;line-height:1.3;padding:3px 8px 5px;border:1px solid var(--ink)}
@@ -20,14 +20,14 @@ main{padding:24px 20px 60px;flex:1}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 main.progetto{display:flex;flex-direction:column;padding-bottom:16px}
 main.progetto .strip{margin-top:auto;flex:none}
-footer{margin:0 20px 12px;font-size:1rem;line-height:1.3;padding:3px 8px 5px;border:1px solid var(--ink)}
+footer{margin:0 20px 12px;font-size:1rem;line-height:1.3;padding:8px 0 0;border-top:1px solid var(--ink)}
 
 #stage{position:relative;height:calc(100vh - 102px);height:calc(100svh - 102px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 #testo{line-height:1.05;user-select:none}
 .w{display:inline-block;white-space:nowrap}
 .l{display:inline-block;transition:transform .25s ease-out}
-#faccia{position:absolute;width:clamp(130px,22vw,300px);aspect-ratio:3/4;left:55%;top:35%;cursor:grab;touch-action:none;
-  background:var(--ph) center/cover no-repeat;display:grid;place-items:center;z-index:2}
+#sparpaglia{position:absolute;left:0;top:12px;z-index:4;font:inherit;font-size:.76rem;line-height:1.3;color:#fff;background:var(--ink);border:0;padding:3px 10px 4px;cursor:pointer}
+.cor{position:absolute;width:clamp(65px,11vw,150px);aspect-ratio:1;cursor:grab;touch-action:none;z-index:2;background:center/cover no-repeat #d8b6c8;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -40,6 +40,14 @@ h1,h2{font-size:1rem;font-weight:400;text-transform:uppercase;margin-top:8px}
 .video{display:inline-block;background:var(--ink);color:#fff;font-size:.76rem;padding:3px 10px 4px;margin-top:40px}
 .strip .ph:has(img){aspect-ratio:auto}
 .strip .ph img{width:auto;max-width:88vw}
+.back{display:block;font-size:calc(1rem + 8pt);line-height:1;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 33.333%;gap:40px;align-items:start;margin-bottom:24px}
+@media(max-width:700px){.cols{grid-template-columns:1fr;gap:24px}}
+.desc{max-width:34rem}
+.dati{margin-top:0;font-size:.72rem}
+.dati th,.dati td{padding:6px 0;vertical-align:top}
+.dati th{width:38%;padding-right:12px}
+.dati tr:first-child>*{border-top:1px solid var(--ink)}
 .info .num,.info h1{font-size:calc(1rem + 8pt);line-height:1.2}
 .info .com{font-size:calc(.82rem + 8pt);line-height:1.3}
 .info{max-width:34rem;margin-bottom:24px}
@@ -61,21 +69,20 @@ th:nth-child(2),td:nth-child(2){width:32%}
 <script>
 // ===== MODIFICA QUI =====
 const presentazione = "Ciao, sono Viola Melega, graphic designer a Firenze. Lavoro tra editoria, motion e branding.";
-const faccia = "img/faccia.jpg";          // immagine rettangolare 3:4
 // cartella in img/, titolo, committente ("" se personale), numero di foto, descrizione, link al video
 const schede = [
   ["01-pathos-formulas","Pathos formulas","Pitti Uomo x IED Firenze",6,"","https://www.instagram.com/reel/DZXrBvGoDzL/"],
-  ["02-in-corpo-presente","In corpo presente","IED Firenze",6,"Identità visiva e motion basati su animazioni tipografiche generate con codice.<br><br>Studio: RovaiWeber Design<br>Supervisione: Niccolò Mazzoni<br>Anno: 2025–2026","https://www.instagram.com/reel/DSCRZoWDLO8/"],
+  ["02-in-corpo-presente","In corpo presente","IED Firenze",6,"Identità visiva e motion basati su animazioni tipografiche generate con codice.","https://www.instagram.com/reel/DSCRZoWDLO8/",["Studio: RovaiWeber Design","Supervisione: Niccolò Mazzoni","Anno: 2025–2026"]],
   ["03-accademia-della-crusca","Identità Accademia della Crusca","Accademia della Crusca",6],
-  ["04-codex","Codex","Giunti",3,"Proposte di copertina per una collana di saggistica, con un linguaggio visivo comune.<br><br>Studio: RovaiWeber Design<br>Anno: 2026"],
+  ["04-codex","Codex","Giunti",3,"Proposte di copertina per una collana di saggistica, con un linguaggio visivo comune.","",["Studio: RovaiWeber Design","Anno: 2026"]],
   ["05-oziljak","Ožiljak","",7],
-  ["06-la-non-ragione","La non ragione","",10,"Sistema visivo, narrativo ed espositivo per una religione immaginaria nata nei manicomi.<br><br>Design: Giulia Gatta, Viola Melega, Kangwen Zou<br>Supervisione: Stefano Rovai<br>Anno: 2025"],
-  ["07-quello-che-ero","Quello che ero una volta","",3,"Interpretazione visiva di un brano di Andrea Laszlo De Simone, illustrata con la plastilina.<br><br>Anno: 2026"],
+  ["06-la-non-ragione","La non ragione","",10,"Sistema visivo, narrativo ed espositivo per una religione immaginaria nata nei manicomi.","",["Design: Giulia Gatta, Viola Melega, Kangwen Zou","Supervisione: Stefano Rovai","Anno: 2025"]],
+  ["07-quello-che-ero","Quello che ero una volta","",3,"Interpretazione visiva di un brano di Andrea Laszlo De Simone, illustrata con la plastilina.","",["Anno: 2026"]],
   ["08-identita-migrante","Identità migrante","",8],
   ["09-italia-si-fa-strada","L’Italia si fa strada","Electa",5]
 ];
-const progetti = schede.map(([cartella, titolo, committente, foto, testo, video]) => ({
-  titolo, committente, video,
+const progetti = schede.map(([cartella, titolo, committente, foto, testo, video, info]) => ({
+  titolo, committente, video, info,
   testo: testo || "Testo segnaposto: descrivi qui il progetto.",
   copertina: `img/${cartella}/cover.jpg`,
   immagini: Array.from({length: foto}, (_, i) => `img/${cartella}/${i+1}.jpg`)
@@ -99,51 +106,87 @@ const app = document.getElementById("app");
 const box = (src, alt) => `<div class="ph"><img src="${src}" alt="${alt}" onerror="this.remove()"></div>`;
 
 function home(){
-  app.innerHTML = `<div id="stage"><p id="testo" aria-label="${presentazione}">${presentazione.split(" ").map(w =>
+  const N = 6;
+  app.innerHTML = `<div id="stage"><button id="sparpaglia" type="button">sparpaglia</button>
+    <p id="testo" aria-label="${presentazione}">${presentazione.split(" ").map(w =>
     `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l">${c}</span>`).join("")}</span>`).join(" ")}</p>
-    <div id="faccia" tabindex="0" role="img" aria-label="Il mio ritratto, trascinabile">la tua faccia</div></div>`;
+    ${Array.from({length:N}, () => `<div class="cor" aria-hidden="true"></div>`).join("")}</div>`;
   const stage = document.getElementById("stage"), testo = document.getElementById("testo"),
-        f = document.getElementById("faccia"), lettere = [...testo.querySelectorAll(".l")];
-  const im = new Image();
-  im.onload = () => { f.style.backgroundImage = `url("${faccia}")`; f.textContent = ""; };
-  im.src = faccia;
+        cor = [...stage.querySelectorAll(".cor")], lettere = [...testo.querySelectorAll(".l")];
+  let base = [], occupato = false;
 
-  function adatta(){               // il testo occupa circa 3/4 della pagina
-    let min = 16, max = 400;
+  // coriandoli: cerchi e stelle a quattro punte, a colori
+  const forme = ["M50 3a47 47 0 1 0 .01 0z",
+    "M50 2C54 30 70 46 98 50 70 54 54 70 50 98 46 70 30 54 2 50 30 46 46 30 50 2z"];
+  const colori = ["#d9423b","#3e9e84","#2f8fd1","#1d1b20","#e8c8d2","#d9423b"];
+  cor.forEach((c, i) => {
+    const u = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${forme[i % 2]}'/></svg>`)}")`;
+    c.style.webkitMaskImage = u; c.style.maskImage = u;
+    c.style.backgroundColor = colori[i % colori.length];
+  });
+
+  function adatta(){               // il testo occupa circa metà pagina, appoggiato in basso
+    let min = 14, max = 400;
     while (max - min > 1){
       const m = (min + max) >> 1; testo.style.fontSize = m + "px";
-      (testo.scrollHeight <= stage.clientHeight * .75 && testo.scrollWidth <= testo.clientWidth) ? min = m : max = m;
+      (testo.scrollHeight <= stage.clientHeight * .5 && testo.scrollWidth <= testo.clientWidth) ? min = m : max = m;
     }
     testo.style.fontSize = min + "px";
-    sposta();
-  }
-  function sposta(){
     const s = stage.getBoundingClientRect();
-    const cx = f.offsetLeft + f.offsetWidth/2, cy = f.offsetTop + f.offsetHeight/2, r = f.offsetWidth*.9;
-    for (const l of lettere){
-      const w = l.parentElement;   // posizione di base, senza lo spostamento
-      const wr = w.getBoundingClientRect();
-      const x = wr.left - s.left + l.offsetLeft - w.offsetLeft + l.offsetWidth/2;
-      const y = wr.top - s.top + l.offsetHeight/2;
-      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = Math.max(0, r - d) / d;
-      l.style.transform = k ? `translate(${dx*k}px,${dy*k}px) rotate(${dx*k/6}deg)` : "";
-    }
-  }
-  function muovi(x, y){
-    f.style.left = Math.max(0, Math.min(x, stage.clientWidth - f.offsetWidth)) + "px";
-    f.style.top = Math.max(0, Math.min(y, stage.clientHeight - f.offsetHeight)) + "px";
+    base = lettere.map(l => { const w = l.parentElement, r = w.getBoundingClientRect();
+      return {x: r.left - s.left + l.offsetLeft - w.offsetLeft + l.offsetWidth/2, y: r.top - s.top + l.offsetHeight/2}; });
     sposta();
   }
-  let presa;
-  f.onpointerdown = e => { e.preventDefault(); f.setPointerCapture(e.pointerId); presa = [e.clientX - f.offsetLeft, e.clientY - f.offsetTop]; };
-  f.onpointermove = e => { if (presa) muovi(e.clientX - presa[0], e.clientY - presa[1]); };
-  f.onpointerup = f.onpointercancel = () => presa = null;
-  f.onkeydown = e => {
-    const v = {ArrowLeft:[-30,0], ArrowRight:[30,0], ArrowUp:[0,-30], ArrowDown:[0,30]}[e.key];
-    if (v){ e.preventDefault(); muovi(f.offsetLeft + v[0], f.offsetTop + v[1]); }
+  function sposta(){               // le lettere si scostano dai coriandoli
+    const s = stage.getBoundingClientRect();
+    const cs = cor.map(c => { const r = c.getBoundingClientRect();
+      return {x: r.left - s.left + r.width/2, y: r.top - s.top + r.height/2, r: Math.max(r.width, r.height) * .6}; });
+    lettere.forEach((l, i) => {
+      let tx = 0, ty = 0;
+      for (const c of cs){
+        const dx = base[i].x - c.x, dy = base[i].y - c.y, d = Math.hypot(dx, dy) || 1;
+        if (d < c.r){ const k = (c.r - d) / d; tx += dx * k; ty += dy * k; }
+      }
+      l.style.transform = (tx || ty) ? `translate(${tx}px,${ty}px) rotate(${tx/6}deg)` : "";
+    });
+  }
+  const casuale = c => {
+    c.style.left = Math.random() * (stage.clientWidth - c.offsetWidth) + "px";
+    c.style.top = Math.random() * (stage.clientHeight - c.offsetHeight) + "px";
   };
-  window.onresize = adatta;
+  function muovi(c, x, y){
+    c.style.left = Math.max(0, Math.min(x, stage.clientWidth - c.offsetWidth)) + "px";
+    c.style.top = Math.max(0, Math.min(y, stage.clientHeight - c.offsetHeight)) + "px";
+    sposta();
+  }
+  let presa = null, z = 3;
+  cor.forEach(c => {
+    c.onpointerdown = e => { if (occupato) return; e.preventDefault(); c.setPointerCapture(e.pointerId); c.style.zIndex = ++z;
+      presa = {c, dx: e.clientX - c.offsetLeft, dy: e.clientY - c.offsetTop}; };
+    c.onpointermove = e => { if (presa && presa.c === c) muovi(c, e.clientX - presa.dx, e.clientY - presa.dy); };
+    c.onpointerup = c.onpointercancel = () => presa = null;
+  });
+
+  document.getElementById("sparpaglia").onclick = () => {   // esplodono, poi tornano a misura in posizioni casuali
+    if (occupato) return; occupato = true; presa = null;
+    cor.forEach(c => { c.style.transition = "scale .35s ease-out, rotate .35s ease-out";
+      c.style.scale = 3.2; c.style.rotate = (Math.random() * 90 - 45) + "deg"; });
+    setTimeout(() => cor.forEach(c => {
+      const e = "1s cubic-bezier(.25,.8,.25,1)";
+      c.style.transition = `left ${e}, top ${e}, scale ${e}, rotate ${e}`;
+      casuale(c); c.style.scale = 1; c.style.rotate = (Math.random() * 120 - 60) + "deg";
+    }), 350);
+    const t0 = performance.now();
+    (function giro(){ sposta();
+      if (performance.now() - t0 < 1450) requestAnimationFrame(giro);
+      else { cor.forEach(c => c.style.transition = ""); occupato = false; }
+    })();
+  };
+
+  window.onresize = () => { adatta(); cor.forEach(c => muovi(c, c.offsetLeft, c.offsetTop)); };
   adatta();
+  cor.forEach(casuale);
+  sposta();
   document.fonts.ready.then(() => testo.isConnected && adatta());
 }
 
@@ -156,7 +199,11 @@ function mostra(){
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + (p ? "progetti" : h)));
   scrollTo(0,0);
   if (p){
-    app.innerHTML = `<div class="info"><span class="num">(${n})</span><h1>${p.titolo}</h1>${p.committente ? `<p class="com">${p.committente}</p><br>` : ""}<p>${p.testo}</p>${p.video ? `<br><a class="video" href="${p.video}" target="_blank" rel="noopener">guarda il video ↗</a>` : ""}</div>
+    const dividi = x => [x.slice(0, x.indexOf(": ")), x.slice(x.indexOf(": ") + 2)];
+    const righe = [...(p.committente ? [["Committente", p.committente]] : []), ...(p.info || []).map(dividi)];
+    app.innerHTML = `<div class="info"><a class="back" href="#progetti" aria-label="torna ai progetti">←</a><span class="num">(${n})</span><h1>${p.titolo}</h1></div>
+      <div class="cols"><div class="desc"><p>${p.testo}</p>${p.video ? `<br><a class="video" href="${p.video}" target="_blank" rel="noopener">guarda il video ↗</a>` : ""}</div>
+      ${righe.length ? `<table class="dati">${righe.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>` : ""}</div>
       <div class="strip" tabindex="0">${p.immagini.map(s => box(s, p.titolo)).join("")}</div>`;
     const st = app.querySelector(".strip");
     st.addEventListener("wheel", e => {
